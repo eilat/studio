@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Urban Donkey · מיתוג ועיצוב לעסקים</title>
+  <meta name="description" content="סטודיו לעיצוב ומיתוג לעסקים קטנים ובינוניים: לוגו, שפה ויזואלית, אתרים ודפי נחיתה, אריזות ומדבקות, חומרים מודפסים וחומרי שיווק לרשתות.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="he_IL">
+  <meta property="og:site_name" content="Urban Donkey">
+  <meta property="og:title" content="Urban Donkey · מיתוג ועיצוב לעסקים">
+  <meta property="og:description" content="סטודיו לעיצוב ומיתוג לעסקים קטנים ובינוניים: לוגו, שפה ויזואלית, אתרים ודפי נחיתה, אריזות ומדבקות, חומרים מודפסים וחומרי שיווק לרשתות.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,600&family=Rubik:wght@300;400;500&family=Assistant:wght@400;500;600&family=Frank+Ruhl+Libre:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=20261214a">
+</head>
+<body>
+  <a class="skip" href="#main">דלגו לתוכן</a>
+  <canvas class="shape-canvas" aria-hidden="true"></canvas>
+
+  <header class="site-header">
+    <a class="logo" href="./" lang="en">Urban Donkey</a>
+    <nav class="tabs" aria-label="ניווט ראשי">
+      <a href="#services">שירותים</a>
+      <a href="#work">עבודות</a>
+      <a class="opt-tab" href="#process">איך זה עובד</a>
+      <a href="#about">קצת עליי</a>
+      <a href="#contact">צור קשר</a>
+    </nav>
+    <div class="talk-wrap">
+      <button class="talk" type="button" aria-expanded="false" aria-controls="talk-panel" data-cursor="נשמח לשמוע">בואו נדבר</button>
+    </div>
+  </header>
+
+  <!-- Floating bar: slides in once the top bar has scrolled away -->
+  <nav class="float-nav" aria-label="ניווט מהיר" inert>
+    <a class="float-logo" href="#top" lang="en" data-cursor="חזרה להתחלה">Urban Donkey</a>
+    <div class="tabs">
+      <span class="tab-ind" aria-hidden="true"></span>
+      <a href="#services">שירותים</a>
+      <a href="#work">עבודות</a>
+      <a class="opt-tab" href="#process">איך זה עובד</a>
+      <a href="#about">קצת עליי</a>
+      <a href="#contact">צור קשר</a>
+    </div>
+    <button class="talk" type="button" aria-expanded="false" aria-controls="talk-panel" data-cursor="נשמח לשמוע">בואו נדבר</button>
+  </nav>
+
+  <div class="talk-panel" id="talk-panel">
+    <p>מה שהכי נוח לכם:</p>
+    <a class="pill" href="https://wa.me/972524263616?text=%D7%94%D7%99%D7%99%20%D7%90%D7%99%D7%9C%D7%AA%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%D7%A9%D7%9C%20Urban%20Donkey%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%93%D7%91%D7%A8." target="_blank" rel="noopener" data-cursor="הכי מהיר"><span><span class="ico"></span> וואטסאפ</span><span aria-hidden="true">↖</span></a>
+    <a class="pill nude" href="tel:+972524263616" data-cursor="חייגו"><span><span class="ico"></span> טלפון</span><span dir="ltr">052-426-3616</span></a>
+    <button class="pill" type="button" data-copy="eilatbrayer@gmail.com" data-cursor="לחצו להעתקה"><span><span class="ico"></span> מייל</span><span dir="ltr">eilatbrayer@gmail.com</span></button>
+  </div>
+
+  <main id="main">
+    <!-- Hero: the dots write the studio name, the heading says what it does -->
+    <section class="hero inner" id="top">
+      <div class="hero-stack">
+        <div class="hero-word" data-shapes="word" data-word="Urban Donkey" data-align="fill" data-cursor="אפשר לשחק איתי" aria-hidden="true"></div>
+        <h1 class="hero-title split">מיתוג ועיצוב לעסקים שרוצים להיראות בדיוק כמו שהם</h1>
+        <p class="tagline reveal" style="--d:.2s">לוגו, שפה ויזואלית, אתר, אריזות וחומרי שיווק, מעוצבים יחד ובאותו קו, כדי שלקוחות יזהו אתכם בכל מקום שהם פוגשים אתכם.</p>
+        <div class="hero-ctas reveal" style="--d:.3s">
+          <a class="btn" href="#contact" data-cursor="נשמח לשמוע">בואו נדבר</a>
+          <a class="pill nude" href="#work" data-cursor="להצצה"><span class="ico"></span> לעבודות</a>
+        </div>
+      </div>
+      <a class="badge" href="#services" data-cursor="קדימה" aria-label="גללו לשירותים">
+        <svg class="badge-ring" viewBox="0 0 140 140" aria-hidden="true">
+          <defs><path id="badge-path" d="M70,70 m-55,0 a55,55 0 1,1 110,0 a55,55 0 1,1 -110,0"/></defs>
+          <!-- Chrome can't lay Hebrew on a curve, so the letters are stored reversed and drawn left to right: on screen it reads "גללו למטה · שירותים · עבודות · צור קשר · " -->
+          <text style="direction:ltr;unicode-bidi:bidi-override"><textPath href="#badge-path" textLength="342" lengthAdjust="spacing"> · רשק רוצ · תודובע · םיתוריש · הטמל וללג</textPath></text>
+        </svg>
+        <span class="badge-core" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span>
+      </a>
+    </section>
+
+    <!-- Services: the dots drift to the side margins -->
+    <section class="section" id="services" data-shapes="edge">
+      <div class="inner">
+        <div class="big-head">
+          <span class="head-tag nude">מה אני עושה</span>
+          <h2 class="split">שירותים</h2>
+        </div>
+        <ul class="services-grid">
+          <li class="service reveal" style="--d:0.00s">
+            <span class="num">01</span>
+            <h3>מיתוג ושפה ויזואלית</h3>
+            <p>צבעים, פונטים, אלמנטים גרפיים וסגנון תמונות שמחברים את כל מה שהעסק מוציא החוצה. בסוף מקבלים מדריך מותג קצר שאפשר להעביר לכל מי שעובד איתכם.</p>
+          </li>
+          <li class="service reveal" style="--d:0.08s">
+            <span class="num">02</span>
+            <h3>לוגו</h3>
+            <p>לוגו שמתאים לאופי של העסק, ונראה טוב גם כאייקון קטן באינסטגרם וגם על שלט גדול. מקבלים כמה גרסאות: מלאה, מקוצרת, בצבע ובשחור־לבן.</p>
+          </li>
+          <li class="service reveal" style="--d:0.16s">
+            <span class="num">03</span>
+            <h3>אתרים ודפי נחיתה</h3>
+            <p>אתר שמסביר בפשטות מה אתם עושים ומוביל לקוחות ליצור קשר. מתוכנן קודם כול לטלפון, כי שם רוב הלקוחות שלכם גולשים.</p>
+          </li>
+          <li class="service reveal" style="--d:0.00s">
+            <span class="num">04</span>
+            <h3>אריזות ומדבקות</h3>
+            <p>אריזה שבולטת על המדף ונראית טוב גם בתמונה. מתאימים את העיצוב לחומר, לגודל ולבית הדפוס, ומלווים עד שהמוצר מוכן.</p>
+          </li>
+          <li class="service reveal" style="--d:0.08s">
+            <span class="num">05</span>
+            <h3>חומרים מודפסים</h3>
+            <p>כרטיסי ביקור, עלונים, חוברות, תפריטים, חוברות עבודה לסדנאות ושלטים. מעוצבים, מעומדים ומוכנים לדפוס.</p>
+          </li>
+          <li class="service reveal" style="--d:0.16s">
+            <span class="num">06</span>
+            <h3>חומרי שיווק לרשתות</h3>
+            <p>תבניות לפוסטים ולסטוריז, באנרים ומודעות, כך שתוכלו להעלות תוכן בעצמכם והוא תמיד ייראה שייך.</p>
+          </li>
+        </ul>
+        <div class="for-whom reveal">
+          <span class="label">למי זה מתאים</span>
+          <div>
+            <p>אני עובדת עם עסקים קטנים ובינוניים: עסקי בוטיק, מותגים של מוצרים טבעיים, קליניקות ומטפלים, יועצים ונותני שירות. עסקים שיש להם מה להגיד, וצריכים שזה גם ייראה טוב.</p>
+          </div>
+        </div>
+        <a class="pill more-link reveal" href="services/" data-cursor="כל הפרטים"><span class="ico"></span> מה כולל כל שירות <span aria-hidden="true">←</span></a>
+      </div>
+    </section>
+
+    <!-- Work: a small mosaic; each project opens a popup with its images -->
+    <section class="section" id="work">
+      <div class="inner">
+        <div class="big-head">
+          <span class="head-tag mint">מבחר</span>
+          <h2 class="split">עבודות</h2>
+        </div>
+        <div class="more-list" aria-label="עבודות נבחרות">
+            <button class="more-item big reveal" type="button" data-project="plants-heal" data-cursor="להצצה">
+              <span class="more-media"><img src="assets/print/plants-heal/01.jpg" alt="" loading="lazy"></span>
+              <span class="more-info"><strong lang="en" dir="ltr">Plants Heal</strong><span>מיתוג · מדבקות · חוברות · אתר</span></span>
+            </button>
+            <button class="more-item big reveal" type="button" data-project="michal-levin" data-cursor="להצצה">
+              <span class="more-media"><img src="assets/print/michal-levin/01.jpg" alt="" loading="lazy"></span>
+              <span class="more-info"><strong>מיכל לוין</strong><span>מיתוג מחדש · אריזות · תוויות</span></span>
+            </button>
+            <button class="more-item web-card reveal" type="button" data-project="websites" data-cursor="להצצה">
+              <span class="pd-text"><strong>אתרים</strong><span>אתרים ועמודי בית לעסקים ולחברות: חקלאות וטכנולוגיה, ביטוח, מוצרים טבעיים ועוד.</span><span class="pd-go">להצצה <span aria-hidden="true">←</span></span></span>
+              <span class="pd-thumbs" aria-hidden="true"><img src="assets/work/websites-card-1.jpg" alt="" loading="lazy"><img src="assets/work/websites-card-2.jpg" alt="" loading="lazy"><img src="assets/work/websites-card-3.jpg" alt="" loading="lazy"></span>
+            </button>
+        </div>
+        <script type="application/json" id="work-data" data-root="assets/">[{"id": "plants-heal", "title": "Plants Heal", "ltr": true, "domain": "מיתוג · דפוס · אתר", "role": "מיתוג, שפה ויזואלית, עיצוב לדפוס ועיצוב האתר", "bullets": ["מיתוג ושפה ויזואלית.", "כרטיסי ביקור ומדבקות למוצרים.", "עיצוב ועימוד של חוברת מתכונים ושל חוברת עבודה לסדנה.", "עיצוב האתר."], "images": ["print/plants-heal/01.jpg", "print/plants-heal/02.jpg", "print/plants-heal/03.jpg", "print/plants-heal/04.jpg", "print/plants-heal/05.jpg"], "links": [{"label": "לאתר של Plants Heal", "href": "https://plants-heal.com/en/home"}]}, {"id": "michal-levin", "title": "מיכל לוין", "domain": "מיתוג מחדש · אריזות", "role": "מיתוג מחדש, קווי מוצרים חדשים ואריזות עונתיות", "bullets": ["מיתוג מחדש ועיצוב לקווי מוצרים חדשים.", "מארזי מתנה עונתיים.", "תוויות וקופסאות לכל המוצרים שבתוכם."], "images": ["print/michal-levin/01.jpg", "print/michal-levin/02.jpg", "print/michal-levin/03.jpg", "print/michal-levin/04.jpg", "print/michal-levin/05.jpg", "print/michal-levin/06.jpg", "print/michal-levin/07.jpg", "print/michal-levin/08.jpg", "print/michal-levin/09.jpg"]}, {"id": "websites", "title": "אתרים", "domain": "אתרים ועמודי בית", "role": "אפיון ועיצוב של אתרים לעסקים ולחברות", "bullets": ["BullTech: אתר חדש וקטלוג מוצרים, למחשב ולנייד.", "סוכנות ביטוח: אפיון ועיצוב של האתר כולו.", "Plants Heal: עיצוב האתר, כחלק מהמיתוג."], "images": ["work/agri-site/01.jpg", "work/insurance/01.jpg", "print/plants-heal/04.jpg", "work/agri-site/02.jpg", "work/insurance/02.jpg", "print/plants-heal/05.jpg"], "links": [{"label": "BullTech", "href": "https://bulltech.co.il/"}, {"label": "Plants Heal", "href": "https://plants-heal.com/en/home"}]}]</script>
+        <a class="pill nude more-link reveal" href="work/" data-cursor="עוד עבודות"><span class="ico"></span> לכל העבודות <span aria-hidden="true">←</span></a>
+      </div>
+    </section>
+
+    <!-- Process -->
+    <section class="section" id="process" data-shapes="edge">
+      <div class="inner">
+        <div class="big-head">
+          <span class="head-tag nude">בלי הפתעות</span>
+          <h2 class="split">איך זה עובד</h2>
+        </div>
+        <ol class="steps">
+          <li class="step reveal">
+            <span class="n">01</span>
+            <h3>שיחת היכרות</h3>
+            <p>נדבר על העסק, על הלקוחות שלכם ועל מה שחשוב לכם. בלי התחייבות.</p>
+          </li>
+          <li class="step reveal">
+            <span class="n">02</span>
+            <h3>הצעה מסודרת</h3>
+            <p>מה נעשה, כמה זמן זה ייקח וכמה זה יעלה. בלי הפתעות בהמשך.</p>
+          </li>
+          <li class="step reveal">
+            <span class="n">03</span>
+            <h3>כיוונים ראשונים</h3>
+            <p>אציג 2–3 כיוונים שונים, כדי שתוכלו לבחור במה להמשיך.</p>
+          </li>
+          <li class="step reveal">
+            <span class="n">04</span>
+            <h3>דיוק וליטוש</h3>
+            <p>סבבי תיקונים עד שזה מרגיש בדיוק נכון.</p>
+          </li>
+          <li class="step reveal">
+            <span class="n">05</span>
+            <h3>קבצים מוכנים</h3>
+            <p>קבצים לדפוס, לרשתות ולאתר, מסודרים ומוכנים לעבודה. והם שלכם.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- About: the dots cycle through what the studio makes -->
+    <section class="section" id="about">
+      <div class="inner">
+        <div class="big-head">
+          <span class="head-tag mint">נעים מאוד</span>
+          <h2 class="split">קצת עליי</h2>
+        </div>
+        <div class="about-grid">
+          <div class="about-text">
+            <p class="about-lead split">אני אילת ברייר, מעצבת כבר יותר מ־12 שנה.</p>
+            <p class="reveal">התחלתי בעיצוב גרפי ובאתרים, ובשנים האחרונות עיצבתי גם מערכות מורכבות לחברות גדולות. משם הבאתי איתי הרגל שאני מאוד אוהבת: להבין קודם מה הלקוחות שלכם צריכים, ורק אחר כך לעצב.</p>
+            <p class="reveal">בסטודיו אני עובדת ישירות מולכם, מהשיחה הראשונה ועד הקבצים הסופיים. מי שמקשיבה לכם היא מי שמעצבת.</p>
+          </div>
+          <figure class="worlds">
+            <div class="worlds-stage" data-shapes="worlds" data-icons="box,sticker,site" data-captions="אריזה|מדבקה|אתר" data-cursor="מה מעצבים כאן" aria-hidden="true"></div>
+            <figcaption aria-hidden="true"><span class="worlds-label">היום על השולחן:</span> <span data-world-caption>אריזה</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq" data-shapes="edge">
+      <div class="inner">
+        <div class="big-head">
+          <span class="head-tag nude">שאלתם</span>
+          <h2 class="split">שאלות נפוצות</h2>
+        </div>
+        <div class="faq">
+          <details class="reveal">
+            <summary>כמה זה עולה?</summary>
+            <p>כל פרויקט מתומחר לפי מה שהוא כולל. אחרי שיחת ההיכרות תקבלו הצעת מחיר מסודרת, עם כל מה שנכלל בה.</p>
+          </details>
+          <details class="reveal">
+            <summary>אפשר להזמין רק לוגו?</summary>
+            <p>בטח. ואם בהמשך תרצו להוסיף אתר, אריזה או חומרים לרשתות, הם ייבנו על אותה שפה.</p>
+          </details>
+          <details class="reveal">
+            <summary>מה כדאי להכין לשיחה הראשונה?</summary>
+            <p>שום דבר מיוחד. אם יש לכם לוגו קיים, תמונות של המוצרים או דוגמאות של עיצובים שאתם אוהבים, זה עוזר, אבל לא חובה.</p>
+          </details>
+          <details class="reveal">
+            <summary>הקבצים שלי?</summary>
+            <p>כן. בסוף הפרויקט מקבלים את כל הקבצים, גם המקוריים, כך שתוכלו להשתמש בהם בכל מקום.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact: the dots write "שלום"; the form opens WhatsApp with the message ready -->
+    <section class="section contact" id="contact">
+      <div class="inner">
+        <div class="contact-word" data-shapes="word" data-word="שלום" data-early aria-hidden="true"></div>
+        <div class="contact-head">
+          <h2 class="split">יש לכם עסק שמחכה לפנים חדשות? בואו נדבר.</h2>
+          <p class="contact-intro reveal">ספרו לי בכמה מילים על העסק ועל מה שאתם צריכים, ואחזור אליכם תוך יום עסקים.</p>
+        </div>
+        <div class="contact-grid">
+          <form class="brief reveal" id="brief" novalidate>
+            <div class="field">
+              <label for="f-name">איך קוראים לכם?</label>
+              <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="f-name-err">
+              <span class="err" id="f-name-err" aria-live="polite"></span>
+            </div>
+            <div class="field">
+              <label for="f-biz">שם העסק <span class="label">(לא חובה)</span></label>
+              <input id="f-biz" name="business" type="text" autocomplete="organization">
+            </div>
+            <fieldset>
+              <legend>במה אפשר לעזור? <span class="label">(אפשר לבחור כמה)</span></legend>
+              <div class="opts">
+<label class="opt"><input type="checkbox" name="need" value="מיתוג"><span>מיתוג</span></label>
+<label class="opt"><input type="checkbox" name="need" value="לוגו"><span>לוגו</span></label>
+<label class="opt"><input type="checkbox" name="need" value="אתר או דף נחיתה"><span>אתר או דף נחיתה</span></label>
+<label class="opt"><input type="checkbox" name="need" value="אריזה או מדבקות"><span>אריזה או מדבקות</span></label>
+<label class="opt"><input type="checkbox" name="need" value="חומרים מודפסים"><span>חומרים מודפסים</span></label>
+<label class="opt"><input type="checkbox" name="need" value="חומרי שיווק לרשתות"><span>חומרי שיווק לרשתות</span></label>
+<label class="opt"><input type="checkbox" name="need" value="עוד לא בטוח/ה"><span>עוד לא בטוח/ה</span></label>
+              </div>
+            </fieldset>
+            <div class="field">
+              <label for="f-msg">כמה מילים על העסק ועל מה שאתם צריכים</label>
+              <textarea id="f-msg" name="message" rows="4"></textarea>
+            </div>
+            <div class="brief-send">
+              <button class="btn" type="submit" data-cursor="נפתח בוואטסאפ">שליחה בוואטסאפ <span aria-hidden="true">←</span></button>
+              <span class="note">ההודעה תיפתח בוואטסאפ, ותוכלו לעבור עליה לפני השליחה.</span>
+            </div>
+          </form>
+          <div class="reach reveal" style="--d:.1s">
+            <h3>או בדרך שהכי נוחה לכם</h3>
+            <a class="pill" href="https://wa.me/972524263616?text=%D7%94%D7%99%D7%99%20%D7%90%D7%99%D7%9C%D7%AA%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%D7%A9%D7%9C%20Urban%20Donkey%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%93%D7%91%D7%A8." target="_blank" rel="noopener" data-cursor="הכי מהיר"><span><span class="ico"></span> וואטסאפ</span><span aria-hidden="true">↖</span></a>
+            <a class="pill nude" href="tel:+972524263616" data-cursor="חייגו"><span><span class="ico"></span> טלפון</span><span dir="ltr">052-426-3616</span></a>
+            <button class="pill" type="button" data-copy="eilatbrayer@gmail.com" data-note="copy-note" data-cursor="לחצו להעתקה"><span><span class="ico"></span> מייל</span><span dir="ltr">eilatbrayer@gmail.com</span></button>
+            <span class="copied" id="copy-note" aria-live="polite"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>© <span data-year>2026</span> <span lang="en">Urban Donkey</span> · אילת ברייר</span>
+    <nav aria-label="קישורים בתחתית">
+      <a href="accessibility/">הצהרת נגישות</a>
+      <a href="#top" data-cursor="למעלה">חזרה למעלה ↑</a>
+    </nav>
+  </footer>
+
+  <script src="js/main.js?v=20261214a" defer></script>
+  <script src="js/shapes.js?v=20261214a" defer></script>
+</body>
+</html>
