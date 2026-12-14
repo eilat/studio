@@ -135,9 +135,13 @@ em, .serif { font-family: var(--accent); font-style: normal; font-weight: 400; l
 /* ---------- Hero ---------- */
 .hero { position: relative; min-height: calc(100svh - clamp(60px, 8vw, 110px)); display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; padding-block: clamp(120px, 17vh, 170px) clamp(100px, 14vh, 150px); }
 .hero-stack { display: grid; }
+.hero-kicker { font-size: clamp(44px, 7.4vw, 116px); line-height: .95; letter-spacing: -.02em; margin: 0 0 clamp(12px, 1.6vw, 24px); }
 .hero-word { width: 100%; aspect-ratio: 5.6 / 1; max-width: 100%; }
-.hero-title { font-size: clamp(36px, 5.6vw, 84px); line-height: 1.08; letter-spacing: -.02em; margin: clamp(22px, 3vw, 44px) 0 0; max-width: 17ch; }
-.hero-title em { color: var(--ink); }
+/* What the studio does, under the dotted name: slashes in sand */
+.hero-cats { margin: clamp(22px, 3vw, 44px) 0 0; font: 300 clamp(24px, 3.3vw, 48px)/1.25 var(--display); }
+.hero-cats i { font-style: normal; color: var(--sand); padding-inline: .3em .1em; }
+.hero-cats .m-only { display: none; }
+@media (max-width: 620px) { .hero-cats .m-only { display: inline; } .hero-cats .sep-mid { display: none; } }
 .tagline { margin: clamp(16px, 2vw, 26px) 0 0; font: 300 clamp(19px, 1.9vw, 26px)/1.45 var(--display); max-width: 40ch; color: var(--ink-soft); }
 .hero-ctas { display: flex; flex-wrap: wrap; gap: 10px; margin-top: clamp(24px, 3vw, 36px); }
 
