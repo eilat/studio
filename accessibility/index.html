@@ -15,7 +15,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,600&family=Rubik:wght@300;400;500&family=Assistant:wght@400;500;600&family=Frank+Ruhl+Libre:wght@400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/style.css?v=20261214c">
+  <link rel="stylesheet" href="../css/style.css?v=20261216a">
+  <script>
+    // Accessibility menu choices, applied before the page paints (js/main.js runs the menu itself)
+    try { const a = JSON.parse(localStorage.getItem('ud-a11y') || '{}'), h = document.documentElement;
+      ['contrast', 'links', 'still', 'font'].forEach((k) => { if (a[k]) h.classList.add('a11y-' + k); });
+      if (a.size) h.style.setProperty('--a11y-zoom', [1, 1.15, 1.3, 1.5][a.size] || 1); } catch (e) {}
+  </script>
 </head>
 <body class="page">
   <a class="skip" href="#main">דלגו לתוכן</a>
@@ -31,6 +37,7 @@
       <a href="../#contact">צור קשר</a>
     </nav>
     <div class="talk-wrap">
+      <button class="pill a11y-btn" type="button" aria-expanded="false" aria-controls="a11y-panel" aria-label="תפריט נגישות" data-cursor="נגישות"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.6" r="2.1"/><path d="M4.5 8.6c2.5.8 5 1.2 7.5 1.2s5-.4 7.5-1.2M12 9.8v4.4M12 14.2l-3.2 6.3M12 14.2l3.2 6.3"/></svg></button>
       <button class="talk" type="button" aria-expanded="false" aria-controls="talk-panel" data-cursor="נשמח לשמוע">בואו נדבר</button>
     </div>
   </header>
@@ -46,8 +53,27 @@
       <a href="../#about">קצת עליי</a>
       <a href="../#contact">צור קשר</a>
     </div>
+    <button class="pill a11y-btn" type="button" aria-expanded="false" aria-controls="a11y-panel" aria-label="תפריט נגישות" data-cursor="נגישות"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.6" r="2.1"/><path d="M4.5 8.6c2.5.8 5 1.2 7.5 1.2s5-.4 7.5-1.2M12 9.8v4.4M12 14.2l-3.2 6.3M12 14.2l3.2 6.3"/></svg></button>
     <button class="talk" type="button" aria-expanded="false" aria-controls="talk-panel" data-cursor="נשמח לשמוע">בואו נדבר</button>
   </nav>
+
+  <div class="a11y-panel" id="a11y-panel" role="dialog" aria-label="הגדרות נגישות">
+    <p class="a11y-title">נגישות</p>
+    <div class="a11y-size" role="group" aria-label="גודל טקסט">
+      <span>גודל טקסט</span>
+      <button class="a11y-step" type="button" data-step="-1" aria-label="הקטנת טקסט">א−</button>
+      <output aria-live="polite">100%</output>
+      <button class="a11y-step" type="button" data-step="1" aria-label="הגדלת טקסט">א+</button>
+    </div>
+    <button class="a11y-opt" type="button" aria-pressed="false" data-a11y="contrast"><span>ניגודיות גבוהה</span><i aria-hidden="true"></i></button>
+    <button class="a11y-opt" type="button" aria-pressed="false" data-a11y="links"><span>הדגשת קישורים</span><i aria-hidden="true"></i></button>
+    <button class="a11y-opt" type="button" aria-pressed="false" data-a11y="still"><span>עצירת אנימציות</span><i aria-hidden="true"></i></button>
+    <button class="a11y-opt" type="button" aria-pressed="false" data-a11y="font"><span>גופן קריא</span><i aria-hidden="true"></i></button>
+    <div class="a11y-foot">
+      <button class="a11y-reset" type="button">איפוס</button>
+      <a href="../accessibility/">הצהרת נגישות</a>
+    </div>
+  </div>
 
   <div class="talk-panel" id="talk-panel">
     <p>מה שהכי נוח לכם:</p>
@@ -66,7 +92,8 @@
           <li>האתר בנוי בעברית, מימין לשמאל, ומתאים למחשב, לטאבלט ולטלפון.</li>
           <li>אפשר לנווט בכל האתר בעזרת המקלדת, וקישור "דלגו לתוכן" מופיע בתחילת כל עמוד.</li>
           <li>לתמונות יש תיאור טקסטואלי, ולכפתורים ולשדות בטופס יש שמות ברורים.</li>
-          <li>האנימציות נעצרות אצל מי שהגדיר במערכת ההפעלה "הפחתת תנועה".</li>
+          <li>בראש כל עמוד יש כפתור נגישות: הגדלת טקסט, ניגודיות גבוהה, הדגשת קישורים, עצירת אנימציות וגופן קריא. הבחירות נשמרות לביקור הבא.</li>
+          <li>האנימציות נעצרות גם אצל מי שהגדיר במערכת ההפעלה "הפחתת תנועה".</li>
           <li>הטקסט ניתן להגדלה בעזרת הדפדפן בלי לשבור את העמוד.</li>
         </ul>
         <h2>נתקלתם בבעיה?</h2>
@@ -84,7 +111,7 @@
     </nav>
   </footer>
 
-  <script src="../js/main.js?v=20261214c" defer></script>
-  <script src="../js/shapes.js?v=20261214c" defer></script>
+  <script src="../js/main.js?v=20261216a" defer></script>
+  <script src="../js/shapes.js?v=20261216a" defer></script>
 </body>
 </html>

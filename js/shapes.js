@@ -5,12 +5,14 @@
   const canvas = document.querySelector('.shape-canvas');
   if (!canvas || !canvas.getContext) return;
   const ctx = canvas.getContext('2d');
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Still when the OS asks for less motion, or when "stop animations" is on in the accessibility menu
+  const mq = matchMedia('(prefers-reduced-motion: reduce)');
+  const reduce = () => mq.matches || document.documentElement.classList.contains('a11y-still');
 
   const COLORS = ['#ead6c8', '#d3ae98', '#e9cbb9', '#c4e8d7', '#9fd5bd', '#e2c4b2', '#b3e0cb'];
   const WEIGHTS = [5, 4, 3, 5, 3, 3, 3];
   const LINE_SHARE = 0.24; // the rest are dots
-  const MAX = 1100;
+  const MAX = 1500;
   const forms = [...document.querySelectorAll('[data-shapes]')];
   const rgb = (hex) => { const n = parseInt(hex.slice(1), 16); return [n >> 16, (n >> 8) & 255, n & 255]; };
 
@@ -59,7 +61,23 @@
     const font = (fs) => `400 ${fs}px "Bricolage Grotesque", "Rubik", "Helvetica Neue", Arial, sans-serif`;
     o.direction = /[\u0590-\u05FF]/.test(text) ? 'rtl' : 'ltr';
     let fs = h * .9;
-    if (align === 'fill') {
+    const lines = align === 'fill' && w / h < 3.2 ? text.split(' ') : [text];
+    if (lines.length > 1) {
+      // A tall box (the name on a phone): one word per line, as large as fits,
+      // each line centred. Measured at the final size (the face has an optical-size axis).
+      const lead = () => fs * .9;
+      const measure = () => { o.font = font(fs); return lines.map((l) => o.measureText(l)); };
+      const inkW = (m) => m.actualBoundingBoxLeft + m.actualBoundingBoxRight;
+      fs = 100;
+      let ms;
+      for (let i = 0; i < 3; i++) { ms = measure(); fs *= (w * .985) / Math.max(...ms.map(inkW)); }
+      ms = measure();
+      const total = () => ms[0].actualBoundingBoxAscent + lead() * (lines.length - 1) + ms[ms.length - 1].actualBoundingBoxDescent;
+      if (total() > h * .98) { fs *= (h * .98) / total(); ms = measure(); }
+      o.textAlign = 'left'; o.textBaseline = 'alphabetic';
+      const y0 = (h - total()) / 2 + ms[0].actualBoundingBoxAscent;
+      lines.forEach((l, i) => o.fillText(l, (w - inkW(ms[i])) / 2 + ms[i].actualBoundingBoxLeft, y0 + i * lead()));
+    } else if (align === 'fill') {
       // Ink runs exactly from the left edge to the right edge, centred vertically
       // Measure at the final size: the display face has an optical-size axis, so
       // letters are wider at small sizes than a measurement at 100px predicts
@@ -353,7 +371,7 @@
     active = el;
     plan = el ? build(el) : null;
     if (!plan) parts.forEach((p) => { p.tcol = p.home; });
-    if (leaving && !reduce) {
+    if (leaving && !reduce()) {
       for (const p of parts) {
         const a = Math.random() * Math.PI * 2, f = 6 + Math.random() * 16;
         p.vx += Math.cos(a) * f; p.vy += Math.sin(a) * f;
@@ -420,7 +438,7 @@
   function frame() {
     t += 1;
     // The worlds formation moves on to the next world every few seconds
-    if (plan && plan.type === 'worlds' && !plan.el.dataset.follow && !reduce && t - plan.born > (plan.soft ? 600 : 250)) {
+    if (plan && plan.type === 'worlds' && !plan.el.dataset.follow && !reduce() && t - plan.born > (plan.soft ? 600 : 250)) {
       plan.el._world = (plan.el._world || 0) + 1;
       apply(plan.el);
     }
@@ -436,7 +454,7 @@
         // Unused shapes rest softly around the screen, invisible
         p.tx = p.fx * W; p.ty = p.fy * H;
       }
-      if (reduce) {
+      if (reduce()) {
         p.x = p.tx; p.y = p.ty; p.a = p.ta; p.s = p.ts; p.ang = p.tang; p.col = p.tcol.slice();
       } else {
         const fx = Math.sin(t * .012 + p.ph) * 1.6, fy = Math.cos(t * .010 + p.ph) * 1.6; // breathing

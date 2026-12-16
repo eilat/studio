@@ -135,6 +135,58 @@ document.querySelectorAll('.talk').forEach((t) => t.addEventListener('click', (e
   setPanel(!(panel.classList.contains('open') && openedBy === t), t);
 }));
 document.addEventListener('click', (e) => { if (panel && !panel.contains(e.target)) setPanel(false); });
+
+// ---------- Accessibility menu: text size, contrast, links, motion, font (saved for the next visit) ----------
+const a11y = document.getElementById('a11y-panel');
+if (a11y) {
+  const KEY = 'ud-a11y', SIZES = [1, 1.15, 1.3, 1.5], root = document.documentElement;
+  let st = {};
+  try { st = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch { st = {}; }
+  const out = a11y.querySelector('output');
+  const apply = () => {
+    ['contrast', 'links', 'still', 'font'].forEach((k) => root.classList.toggle('a11y-' + k, !!st[k]));
+    root.style.setProperty('--a11y-zoom', SIZES[st.size || 0]);
+    out.textContent = Math.round(SIZES[st.size || 0] * 100) + '%';
+    a11y.querySelectorAll('.a11y-opt').forEach((b) => b.setAttribute('aria-pressed', String(!!st[b.dataset.a11y])));
+    a11y.querySelector('[data-step="-1"]').disabled = !st.size;
+    a11y.querySelector('[data-step="1"]').disabled = (st.size || 0) >= SIZES.length - 1;
+    try { localStorage.setItem(KEY, JSON.stringify(st)); } catch {}
+    dispatchEvent(new Event('resize')); // the dots re-measure what they draw around
+  };
+  a11y.querySelectorAll('.a11y-opt').forEach((b) => b.addEventListener('click', () => { st[b.dataset.a11y] = !st[b.dataset.a11y]; apply(); }));
+  a11y.querySelectorAll('.a11y-step').forEach((b) => b.addEventListener('click', () => {
+    st.size = Math.max(0, Math.min(SIZES.length - 1, (st.size || 0) + parseInt(b.dataset.step, 10))); apply();
+  }));
+  a11y.querySelector('.a11y-reset').addEventListener('click', () => { st = {}; apply(); });
+  apply();
+
+  let a11yBy = null;
+  const placeA11y = () => {
+    if (!a11yBy) return;
+    const r = a11yBy.getBoundingClientRect();
+    a11y.style.top = `${r.bottom + 12}px`;
+    a11y.style.left = `${Math.max(12, Math.min(r.left, innerWidth - a11y.offsetWidth - 12))}px`;
+  };
+  const setA11y = (open, trigger) => {
+    if (open) { a11yBy = trigger; setPanel(false); placeA11y(); }
+    document.querySelectorAll('.a11y-btn').forEach((t) => t.setAttribute('aria-expanded', String(open && t === a11yBy)));
+    a11y.classList.toggle('open', open);
+    if (open) a11y.querySelector('button').focus({ preventScroll: true });
+  };
+  document.querySelectorAll('.a11y-btn').forEach((t) => t.addEventListener('click', (e) => {
+    e.stopPropagation();
+    setA11y(!(a11y.classList.contains('open') && a11yBy === t), t);
+  }));
+  document.querySelectorAll('.talk').forEach((t) => t.addEventListener('click', () => setA11y(false)));
+  document.addEventListener('click', (e) => { if (!a11y.contains(e.target)) setA11y(false); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && a11y.classList.contains('open')) { setA11y(false); if (a11yBy) a11yBy.focus(); }
+  });
+  addEventListener('resize', placeA11y);
+  addEventListener('scroll', () => { if (a11y.classList.contains('open')) placeA11y(); }, { passive: true });
+  // the floating bar comes and goes: close the menu when its button disappears
+  addEventListener('scroll', () => { if (a11yBy && a11y.classList.contains('open') && !a11yBy.getClientRects().length) setA11y(false); }, { passive: true });
+}
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && panel && panel.classList.contains('open')) { setPanel(false); if (openedBy) openedBy.focus(); }
 });
@@ -190,7 +242,7 @@ if (badge && !reduce) {
     const y = scrollY;
     speed = speed * .9 + Math.abs(y - lastY) * .1;
     lastY = y;
-    spin = (spin - .12 - speed * .25) % 360;
+    if (!document.documentElement.classList.contains('a11y-still')) spin = (spin - .12 - speed * .25) % 360;
     badge.style.transform = `rotate(${spin.toFixed(2)}deg)`;
     requestAnimationFrame(spinLoop);
   })();
